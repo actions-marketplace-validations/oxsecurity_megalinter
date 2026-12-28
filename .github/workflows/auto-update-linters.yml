@@ -49,7 +49,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Rate limit of the GitHub API
         run: python .automation/plugins_audit.py
       - name: Upload audit results
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: plugins-audit
           path: .automation/generated/plugins-audit.json
@@ -179,7 +179,7 @@ jobs:
       # Upload MegaLinter artifacts
       - name: Archive production artifacts
         if: success() || failure()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: MegaLinter reports
           include-hidden-files: "true"
@@ -219,7 +219,7 @@ jobs:
           git diff --cached --binary > "${RUNNER_TEMP}/auto-update.patch"
       - name: Upload generated changes
         if: (github.event_name == 'workflow_dispatch' || steps.compute_versions.outputs.has_updated_versions == 1 || steps.plugins_changes.outputs.changed == '1')
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: auto-update-patch
           path: ${{ runner.temp }}/auto-update.patch
@@ -253,7 +253,7 @@ jobs:
       # Locks generated successfully are kept even when some linters failed (the run stays red)
       - name: Upload locks
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: native-locks
           path: megalinter/descriptors/native-locks/

@@ -87,14 +87,14 @@ jobs:
             --logs benchmark-logs
       - name: Upload results
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: benchmark-results-native-${{ strategy.job-index }}
           path: benchmark-results
           if-no-files-found: ignore
       - name: Upload logs
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: benchmark-logs-native-${{ strategy.job-index }}
           path: benchmark-logs
@@ -162,14 +162,14 @@ jobs:
             --logs benchmark-logs
       - name: Upload results
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: benchmark-results-agent-loop-${{ strategy.job-index }}
           path: benchmark-results
           if-no-files-found: ignore
       - name: Upload logs
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: benchmark-logs-agent-loop-${{ strategy.job-index }}
           path: benchmark-logs
@@ -231,14 +231,14 @@ jobs:
             --logs benchmark-logs
       - name: Upload results
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: benchmark-results-docker-${{ strategy.job-index }}
           path: benchmark-results
           if-no-files-found: ignore
       - name: Upload logs
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: benchmark-logs-docker-${{ strategy.job-index }}
           path: benchmark-logs
@@ -270,7 +270,7 @@ jobs:
           python .automation/benchmark_native.py summary --input benchmark-results --output benchmark-native.md
           cat benchmark-native.md >> "${GITHUB_STEP_SUMMARY}"
       - name: Upload summary
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: benchmark-native
           path: |
